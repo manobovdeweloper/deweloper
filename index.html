@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MANOBOV | SINGULARITY OS</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;900&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --glow-color: #00ffcc;
+            --bg-color: #000305;
+            --font-main: 'Share Tech Mono', monospace;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            background: var(--bg-color);
+            color: #fff;
+            height: 100vh;
+            overflow: hidden;
+            font-family: var(--font-main);
+            cursor: none;
+        }
+
+        canvas { position: absolute; top: 0; left: 0; z-index: 1; }
+
+        /* Fake Hacker Intro Overlay */
+        #intro-overlay {
+            position: fixed; inset: 0; background: #000; z-index: 1000;
+            display: flex; flex-direction: column; justify-content: center;
+            align-items: center; color: var(--glow-color); padding: 50px;
+        }
+
+        /* Peripheral HUD */
+        .hud-display {
+            position: fixed; z-index: 100; inset: 0;
+            pointer-events: none; border: 20px solid transparent;
+            border-image: radial-gradient(circle, var(--glow-color) 1%, transparent 100%) 1;
+        }
+        .side-dna { position: fixed; right: 10px; top: 50%; transform: translateY(-50%); writing-mode: vertical-rl; font-size: 10px; opacity: 0.3; color: var(--glow-color); letter-spacing: 5px; }
+
+        /* Central Singularity Node */
+        .main-node {
+            position: relative; z-index: 50;
+            display: flex; flex-direction: column; align-items: center;
+        }
+
+        .core-circle {
+            width: 250px; height: 250px;
+            border: 2px solid var(--glow-color);
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            box-shadow: 0 0 50px rgba(0, 255, 204, 0.2), inset 0 0 30px rgba(0, 255, 204, 0.2);
+            position: relative;
+            animation: coreRotate 20s linear infinite;
+        }
+        .core-circle::before {
+            content: ''; position: absolute; inset: -15px;
+            border: 1px dashed var(--glow-color); border-radius: 50%; opacity: 0.5;
+        }
+
+        .name-tag {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 4rem; font-weight: 900;
+            letter-spacing: 20px; color: #fff;
+            text-shadow: 0 0 10px var(--glow-color), 0 0 40px var(--glow-color);
+            margin-bottom: 50px;
+        }
+
+        /* Hyper-Links */
+        .link-grid { display: flex; gap: 30px; margin-top: 20px; }
+        .h-btn {
+            padding: 15px 40px; border: 1px solid var(--glow-color);
+            background: transparent; color: var(--glow-color);
+            text-decoration: none; font-size: 1.2rem;
+            position: relative; overflow: hidden;
+            transition: 0.3s;
+            clip-path: polygon(0 0, 85% 0, 100% 30%, 100% 100%, 15% 100%, 0 70%);
+        }
+        .h-btn:hover {
+            background: var(--glow-color);
+            color: #000;
+            box-shadow: 0 0 30px var(--glow-color);
+            transform: translateY(-10px);
+        }
+
+        /* Custom Cursor */
+        #custom-cursor {
+            width: 20px; height: 20px; border: 1px solid var(--glow-color);
+            position: fixed; pointer-events: none; z-index: 9999;
+            transform: translate(-50%, -50%);
+            mix-blend-mode: difference;
+        }
+
+        @keyframes coreRotate { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    </style>
+</head>
+<body>
+
+    <div id="intro-overlay">
+        <div id="intro-text"></div>
+    </div>
+
+    <div id="custom-cursor"></div>
+    <div class="hud-display"></div>
+    <div class="side-dna" id="dna-stream"></div>
+    
+    <canvas id="singularityCanvas"></canvas>
+
+    <div class="main-node">
+        <h1 class="name-tag">MANOPOV</h1>
+        
+        <div class="core-circle">
+            <svg width="100" viewBox="0 0 24 24" fill="var(--glow-color)"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+        </div>
+
+        <div class="link-grid">
+            <a href="https://instagram.com/manopov_codes" target="_blank" class="h-btn" data-text="INSTAGRAM">INSTAGRAM</a>
+            <a href="https://t.me/Manopov17" target="_blank" class="h-btn" data-text="TELEGRAM">TELEGRAM</a>
+            <a href="https://t.me/Manobov_DeweIoper" target="_blank" class="h-btn" data-text="NODES">NODES</a>
+        </div>
+    </div>
+
+    <script src="mine.js"></script>
+</body>
+</html>
